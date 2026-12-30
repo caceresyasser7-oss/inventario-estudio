@@ -113,7 +113,7 @@ dialog form{display:grid;gap:14px}.er{color:light-dark(#b3200f,#ffb199);font-wei
 // Para guardar en la nube, pega aquí la configuración web de tu proyecto de Firebase:
 // const FIREBASE={apiKey:'…',authDomain:'…',projectId:'…',appId:'…'};
 // Con null, los datos se guardan solo en este navegador.
-const FIREBASE=null;
+const FIREBASE={apiKey:'AIzaSyDD3MLKM68QT5VfVlqpWV82PKdL_038duE',authDomain:'inventario-estudio-8039c.firebaseapp.com',projectId:'inventario-estudio-8039c',appId:'1:985682004812:web:7b72d73eed6d55b0aa5de9'};
 </script>
 <script>
 {
@@ -311,7 +311,7 @@ async function start(){
   let ok=0;const lento=setTimeout(()=>{if(!ok&&!$('d-log').open)aviso('Tus datos tardan en cargar. Revisa tu internet; seguiré intentando.')},10000);
   $('c-modo').textContent=FIREBASE?'En la nube. Los ves igual en tu celular y tu computadora.':'Solo en este navegador. No aparecen en otros equipos y se pierden si borras los datos del navegador.';
   try{db=FIREBASE?await nube():local()}catch{clearTimeout(lento);aviso('No se pudo conectar con tus datos. Revisa tu internet y recarga la página.');return}
-  const mal=()=>{muerto=true;clearTimeout(lento);aviso('Se perdió la conexión con tus datos. Vuelve a abrir la página antes de registrar algo más.')};
+  const mal=e=>{muerto=true;clearTimeout(lento);aviso(e?.code==='permission-denied'?'Esta cuenta no tiene permiso para ver el inventario. Cierra sesión en Ajustes y entra con otra.':'Se perdió la conexión con tus datos. Vuelve a abrir la página antes de registrar algo más.')};
   const lis=k=>s=>{if(!s.metadata.fromCache)ready[k]=1;if(k==='p')P=Object.fromEntries(s.docs.map(x=>[x.id,{...x.data(),id:x.id}]));else docs=s.docs.map(x=>({...x.data(),key:x.id}));if(ready.p&&ready.d&&!ok){ok=1;clearTimeout(lento);aviso(FIREBASE?'':'Modo de prueba: los datos se guardan solo en este navegador.')}pronto()};
   db.collection('productos').onSnapshot(lis('p'),mal);db.collection('dias').onSnapshot(lis('d'),mal);
   db.doc('config/negocio').onSnapshot(s=>{if(s.exists)cfg=s.data();pronto()},mal);
